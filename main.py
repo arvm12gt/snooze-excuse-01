@@ -18,8 +18,10 @@ ENTRY = (
 
 
 def check(entry: str) -> str:
-    """Gate self-check: one line, 1-200 chars, at most 25 words."""
+    """Gate self-check: one sentence, 1-200 chars, at most 25 words."""
     assert "\n" not in entry
+    assert entry == entry.strip() and "  " not in entry
+    assert entry.endswith(".") and entry.count(".") == 1
     assert 1 <= len(entry) <= 200, len(entry)
     assert len(entry.split()) <= 25, len(entry.split())
     return entry
